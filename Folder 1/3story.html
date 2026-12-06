@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Courage to Begin Again | Stories & Beyond</title>
+
+    <style>
+        :root {
+            --bg: #080b12;
+            --card: #121a28;
+            --gold: #d4af37;
+            --white: #f5f5f5;
+            --muted: #a8b0bf;
+            --border: rgba(255,255,255,0.10);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--white);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.8;
+        }
+
+        header {
+            padding: 25px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .container {
+            width: min(1100px, 94%);
+            margin: auto;
+        }
+
+        .brand {
+            color: var(--gold);
+            font-size: 18px;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .story-header {
+            text-align: center;
+            padding: 65px 0 35px;
+        }
+
+        .category {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .chapter-title {
+            color: var(--gold);
+            font-size: 23px;
+            margin-top: 25px;
+        }
+
+        /* STORY IMAGE */
+
+        .story-image {
+            display: block;
+            width: 65%;
+            max-width: 550px;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin: 0 auto 40px;
+        }
+
+        /* STORY CONTENT */
+
+        .story-content {
+            width: 100%;
+            padding: 0 0 40px;
+        }
+
+        .story-content p {
+            color: #d5d9e2;
+            font-size: 17px;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        h2 {
+            color: var(--gold);
+            font-size: 25px;
+            margin: 45px 0 18px;
+        }
+
+        blockquote {
+            border-left: 3px solid var(--gold);
+            background: var(--card);
+            padding: 25px;
+            margin: 35px 0;
+            color: var(--white);
+            font-style: italic;
+            font-size: 19px;
+        }
+
+        /* CHAPTER NAVIGATION */
+
+        .chapter-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin: 35px 0 65px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border);
+        }
+
+        .chapter-button {
+            display: inline-block;
+            color: var(--gold);
+            text-decoration: none;
+            border: 1px solid var(--gold);
+            padding: 12px 25px;
+            transition: 0.3s;
+            cursor: pointer;
+            background: transparent;
+            font-family: Georgia, serif;
+            font-size: 15px;
+        }
+
+        .chapter-button:hover {
+            background: var(--gold);
+            color: #080b12;
+        }
+
+        /* CHAPTER DISPLAY */
+
+        .chapter {
+            display: none;
+        }
+
+        .chapter.active {
+            display: block;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 25px 10px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    html, body {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .container {
+        width: calc(100% - 32px);
+        max-width: 100%;
+        margin: 0 auto;
+        min-width: 0;
+    }
+
+    header {
+        padding: 18px 0;
+    }
+
+    .brand {
+        font-size: 15px;
+        letter-spacing: 1.5px;
+    }
+
+    .story-header {
+        padding: 35px 0 20px;
+    }
+
+    h1 {
+        font-size: clamp(27px, 8vw, 34px);
+        overflow-wrap: break-word;
+    }
+
+    .category {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .chapter-title {
+        font-size: 22px;
+    }
+
+    /* RESPONSIVE STORY IMAGE */
+    .story-image {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
+        margin: 0 auto 25px;
+    }
+
+    /* STORY CONTENT */
+    .story-content {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .story-content p {
+        font-size: 15px;
+        line-height: 1.8;
+        text-align: left;
+        overflow-wrap: anywhere;
+        word-break: normal;
+        margin-bottom: 22px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    blockquote {
+        font-size: 16px;
+        padding: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    /* CHAPTER NAVIGATION */
+    .chapter-navigation {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .chapter-button {
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: 100%;
+        padding: 10px 12px;
+        font-size: 13px;
+        white-space: normal;
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+}
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <a href="../storyhomepage.html" class="brand">
+                STORIES & BEYOND
+            </a>
+        </div>
+    </header>
+
+    <!-- ALL CHAPTERS ARE INSIDE THIS CONTAINER -->
+    <main class="container">
+
+        
+
+
+        <!-- ================================= -->
+        <!-- CHAPTER 1 -->
+        <!-- ================================= -->
+
+        
+
+            <img
+                src="../Folder 2/4.jpeg"
+                class="story-image"
+            >
+
+            <article class="story-content">
+			
+
+                <p>
+				<center>
+				    <h1>CHAPTER 1</h1><h2>1st sign</h2>	
+					</center>		
+                   Hello ako nga pala si Aleah Fernandez 26 years of age working at the bank bilang isang Area Manager and yes ! at my age Area Manager na ako kasi 18 palang nagtatrabaho na ako sa mababa na posisyon at mabuti nalang ipinapasok ako nang tito ko nito, kasi noong panahong 2017 napakahirap talaga nang buhay namin ,nakapag aral naman ako nang college associates nga lang ang tinapos ko,  pero oke lang naiintindihan ko naman ang mga magulang ko. 
+
+
+							noong nasa elementarya pa lamang sa ika apat na baitang , ako na ang inaasahan nang mga magulang ko dahil ako ang panganay apat kaming magkakapatid ang mga magulang ko ay laging na sa ibang lungsod nag lalako nang mga paninda nang mga street food,  kaya sa murang edad ko pa lang para na akong "mama at papa at ate" nag -aaral ako nang mabuti sa umaga  at kong may, mang away nang mga kapatid ko todo resbak ako kahit mga lalaki pa iyan hinahamon ko sila nang suntukan at sa hapon naman umuuwi ako nang maaga para mag luto nang pagkain, maglaba nang mga uniform , mag linis nang bahay kasi ayaw nang mama ko na pag uwi nila galing sa pag titinda eh makalat ang bahay at pagkatapos ay magpapakain nang mga kapatid tapos gawa nang assignment yan, lagi routine ko noong nasa elementarya pa lamang ako . 
+
+							Bata palang ako tinuruan na sa lahat nang bagay at sa negosyo namin na maliit , isinama niya ako minsan sa pag lalako nang aming paninda araw-araw umuuwi sila nang hating gabi kaya nangangarap ako na gusto kong mag tapos nang pag aaral dahil gusto kong tulungan anh mga magulang ko na maka ahon sa buhay , laging turo nang mga magulang ko na mag sipag sa buhay ,at wala sa aming bokabolaryo ang tamad ! 
+
+
+
+
+
+							Noong nag Highschool na ako ganun parin routine ko , ngunit dahil nag dadalaga na ako hindi alam nang mga magulang ko na may maraming nanliligaw na sa akin o. o lagi naman nila ako pinag sabihan na bawal pa ang mag jowa kasi aral muna nang mabuti , para pagdating nang araw , paaralin ko rin daw ang mga kapatid ko , pagka graduate ko, lagi yan nasa isipan ko.
+
+							hindi ko naman  kasalanan kong bakit marami ang nagkaka gusto sa akin , hindi naman ako kataasan nang height, hindi rin gaano kaputian , maliit lang ang mukha ko sabi nila maganda daw ako lalo nat naka ngiti  yon ang sabi nila.  
+
+							May isang lalaki na todo sa pang liligaw sa akin non , naging matalik ko siyang kaibigan bago niya ako niligawan ang pangalan niya ay Anthony Meca sinagot ko siya at hindi ito alam nang mga magulang ko , tinago ko lamang ito dahil alam kong mapapagalitan  lang nila ako , 
+							gusto ko lang naman subukan at ma experience mag ka roon nang jowa in that time hindi ko naman inaasahan na masakit pala yang pag-ibig na yan ? 
+
+							nakakainis nakaka wala nang confident, nakaka wala nang gana sa pag-aaral dahil nalaman ko na mahal pa pala niya ang ex niya , nag tagal kami nang 1 year pero mahal pa pala niya ang ex niya akalain mo yon ???soo in 1 year asan ako sa puso niya ?? na tanong ko tuloy ang sarili ko , 
+							sobrang nasaktan ako in that time sabi ko sa sarili ko hindi na ako papasok nang ganitong relasyon ! kaya nag pray ako sa panginoon. 
+
+							"Lord hindi ako laging tumatawag sayo pasensya napo talaga sa lahat nang mga kasalanan ko, ngayon gusto ko lang po humihingi nang sign galing sayo na sana po kong sino man ang manghaharana sa akin sa maraming tao eh sasagutin ko agad kahit wala akong gusto dahil alam ko ito ang ibinigay mo sa akin para sa ikabubuti nang puso ko"
+
+							yon ang desire nang aking puso in that time kaya sa mga sumunod na taon, maraming nanligaw sa akin ngunit wala na akong sinagot.
+
+
+
+
+							At nang mag college na ako , akala ko makakaligtas na ako sa mga lalaking manliligaw kasi sa isip ko maraming magandang babae "akala ko lang pala"
+
+							Lalo tuloy akong ligawin nang mga lalaki ngunit wala pa rin akong sinasagot non hanggang sa may gumawa sa hiningi ko na sign at yon ay si Henrey James Lawas.
+
+							 Hindi ko akalain na may manghaharana sa akin kaya nagulat ako at natutuwa kasi totoo pala na may panginoon talaga.
+
+							computer ang course niya at isang mabuting lalaki ,na may malasakit sa kapwa, at may itsura rin , marunong sumayaw at kumanta dahil sumali ito sa Arts club kaya marami rami rin nagkakagusto nitong mga babae"
+
+
+
+							FLASHBACK 2016
+
+							" Ang kantang ito ay para kay Aleah Fernandez "sana magustuhan mo Aleah 
+							sabi ni Henrey bago ito kumanta 
+
+							 at  yun nanga nag simula nang mag ingay ang mga classmates ko may nag tilian,  ang iba ay sumabay din sa pag kanta. 
+
+							Tulad Mo
+							Song by TJ Monterde
+
+							Ano ang 'yong pangalan? Nais kong malaman
+							At kung may nobyo ka na ba? Sana nama'y wala
+							'Di mo 'ko masisising sumusulyap palagi
+							Sa 'yong mga matang, oh, kay ganda, oh, binibini
+							Oh, ang isang katulad mo
+							Ay 'di na dapat pang pakawalan
+							Alam mo bang 'pag naging tayo
+							Hinding-hindi na kita bibitawan?
+							Aalagaan ka't 'di pababayaan
+							'Pagkat ikaw sa 'kin ay prinsesa
+							Oh, magandang diwata, sana'y may pag-asa
+							Pag-ibig ko'y aking sinulat at ikaw ang pamagat
+							Sana naman ay mapansin, himig nitong damdamin (ikaw lang)
+							Na walang iba pang hinihiling kundi ikaw ay maging akin
+							Oh, ang isang katulad mo
+							Ay 'di na dapat pang pakawalan
+							Alam mo bang 'pag naging tayo
+							Hinding-hindi na kita bibitawan?
+							Aalagaan ka't 'di pababayaan
+							'Pagkat ikaw sa 'kin ay prinsesa
+							'Di ako naglalaro ('di naglalaro sa 'yo)
+							'Di ako nagbibiro (pagbigyan mo)
+							Pagbigyan mo lang, sinta (pagbigyan sa 'yo)
+							Nang sa 'yo'y mapakita
+							Na ang isang katulad mo
+							Ay 'di na dapat pang pakawalan
+							Pangako ko, 'pag naging tayo'y
+							Araw-araw kitang liligawan
+							Oh, ang isang katulad mo (sa isang katulad mo)
+							Ay 'di na dapat pang pakawalan
+							Alam mo bang 'pag naging tayo
+							Hinding-hindi na kita bibitawan? (Hindi na)
+							Aalagaan ka't 'di papabayaan (aalagaan, ikaw)
+							'Pagkat ikaw sa 'kin ay prinsesa (prinsesa)
+							Prinsesa (prinsesa)
+							Prinsesa (prinsesa)
+							Prinsesa (prinsesa)
+							Tulad mo
+
+
+
+
+
+
+							Dahil sa panghaharana ni Henrey nakipag kita ako sakanya pagkatapos nang klase namin at sinagot ko siya agad , kahit hindi pa gaano ito katagal nanligaw dahil na aalala ko ang mga hiningi na sign sa panginoon noong Highschool pa lamang ako .
+
+							"hindi ko alam kong maniniwala ako sa sign or hindi basta nangyari nalang ito. 
+
+							Nagtagal kami nang mahigit isang taon ngunit 
+							pagkatapos non naghiwalay rin kami dahil kasalanan ko , siguro dahil bata pa kami non , hindi pa namin kaya e handle ang relasyon ,
+
+							at nagkataon rin na ang papa ko ay nag cheat sa mama ko kaya feeling ko down na down ako nong time na yon , yong akala mong perfect family kayo" growing up I really Idolize my father for being a very good good father for us kahit mahirap kami sa buhay pero lagi niya kami inu una na mga anak niya at napaka lambing nang papa namin kaya hindi ko maisip na magloko siya sa mama ko , 
+
+							araw-araw ko nakikita si mama na umiiyak kaya kina-usap ko na ang papa ko. 
+
+							si mama hindi na sumasama sa pag titinda at si papa hinintay ko itong umuwi kahit inuumaga na nang mga 2:00 AM.
+
+							nakatayo ako sa harap nang pinto nang dumating ang papa ko.
+
+							"Mabuti naka uwi kana pa ?? 
+
+							o. o anak may kasiyahan sa kabilang baryo marami ang bumulibili kaya hindi ako naka uwi agad.
+
+							alam ko naman ang totoo papa eh magsisinungaling ka pa sa akin ? 
+							marami ang bumibili ? ni hindi mo na nga ako gaano pinapabaon kasi walang pera ? bakit saan mo binigay sa babae mo ? mahinahon kong tanong kahit masakit na sa loob ko. 
+
+							Aleah saan mo yan narinig ? tanong ni papa na nagulat sa mga sinabi ko . 
+
+							papa araw araw ko nakikita si mama na umiiyak , alam ko na lahat papa , I dol panaman kita dahil akala ko apaka buti mong asawa ni mama at ama namin "kung hindi mo  ititigil yan hinding hindi na kita kilalanin bilang ama namin tandaan mo yan" pagkatapos kong sabi nito natamimi nalamang ang papa . 
+
+							wala na akong gana sa pag-aaral dahil hinding hindi mawawala sa isipan ko ang nangyari sa pamilya namin ang nasa isip ko na lamang at that point ginawa ni papa yon pwede ko pala gagawin iyon kaya napabarkada ako at humaharot sa mga ibang lalaki.
+
+							kaya kami nag hiwalay ni Henrey dahil nakita niya iyon mahal ko naman siya ngunit parang nababaliw na ako sa kakaisip sa mga problema kaya nag hanap ako nang ikakasaya ko ngunit ang kapalit non ay naghiwalay kami ni Henrey. 
+
+							masakit sa akin ang paghihiwalay namin
+							siya na ang humiwalay sa akin , humihingi ako kapatawaran sa kanya.
+							 
+							araw-araw ako humihingi nang tawad sa kanya nag tetxt ako at tumatawag sa kanya sa cellphone ngunit wala akong natanggap na reply at hindi niya sinasagot mga tawag ko at sa school naman ayaw na niya akong maka usap iniiwasan na niya ako , hanggang sa napagod na lamang ako. 
+
+
+							At nang grumaduate na ako nang Associates
+							hindi na ako nag aaral pa para maging bachelor dahil sa kahirapan na nang buhay at sinisi ko ito sa papa ko gusto kong mag aral non ngunit hindi na kaya dahil cguro sa mga ginagawa niyang mga kalokohan kaya nagka letche letche na ang buhay namin . 
+							. 
+					 
+					<center>
+				    <h1>CHAPTER 2</h1>	
+					<h2> 2nd Sign</h2>
+					</center>		
+					Ipinasok ako nang tito ko sa mababang posisyon bilang accountant nang Microfinance ngunit sa malayong lugar ako na destino kaya minsan lang ako umuuwi nang bahay.
+
+						Una naninibago ako sa trabaho ko , stay in ako kaya namimiss ko ang pamilya ko ngunit kailangan ko tong gawin dahil napaka hirap nang buhay namin.
+
+						Hanggang sa lumipas ang dalawang buwan nakapag adjust na ako , hindi ko na gaano namimiss ang pamilya ko , Suma sama sama na ako sa mga kasama ko sa trabaho mag outing, bonding , inuman , ligo nang dagat kahit ano pa at marami rin akong nakilalang mga lalaki at don na nagsimula ang madilim kong karanasan.
+
+						"Hindi lang isa or dalawa ,  marami akong na ikama na lalaki on my age of 18 parang na pariwala ang buhay ko , parang feeling ko naka labas ako nang kulungan ''feeling ko ang dumi-dumi ko na lalo nat naka inom ako parang nawawala lahat nang problema ko sa trabaho at sa pamilya ko'' 
+
+						hanggang sa may isang lalaki na seryoso sa akin Mickee Angeles isa siyang Engineer inalok niya ako nang kasal ngunit feeling ko hindi ako masaya sa kanya , or hinahanap ko lang sa puso ko ang katangian ni Henrey .
+						"I admit I am still inlove with him , I am still not move on with him , simula nang breakup namin hindi parin ako naka pag move on sa kanya sa lahat nang lalaki na nakilala ko siya at siya parin ang hina hanap nang puso ko hinding-hindi ko siya makakalimutan." 
+
+						Hindi ko tinanggap ang alok na kasal ni Mickee sa akin hanggang sa nag 1 year ako sa trabaho ko ganun parin ang buhay ko at naging adik na sa sex. 
+
+						2018 
+						nakalipas ang isang taon , 
+						ganun parin, isa lang ang nasa puso ko ang nanatili at iyon ay si Henrey lamang,
+						naisipan ko mag download nang Facebook at hindi ko nilagyan nang profile , ini stalk ko si Henrey masaya ako sa mga na achievement niya sa buhay hanggang sa may nakita akong isang babae kaya nagtanong tanong ako sa mga classmates niya dati at napag alaman kong nililigawan niya pala ito. 
+
+						Nasaktan ako sa nalaman ko ngunit wala naman akong karapatan , ako tong nag loko sa kanya eh , umiiyak ako nang buong araw sabi ko sa sarili ko wala na end game na talaga kami. 
+
+						kaya nag dasal ako nang taimtim . 
+						"Lord one last Chance, alam ko hindi ako lagi tumatawag sayo , at wala akong ibang mga hiningi sayo , lahat kinaya ko , hindi ako humingi nang tulong sayo pero ngayon Lord kailangan kita umiiyak na akong nag dadasal dahil alam ko makasalanan talaga ako ,"hindi ko deserve ito Lord ngunit hihingiin ko pa rin ito sayo na kung si Henrey ay bumalik sa akin promise po magpapakabait na ako ititigil ko na lahat nang mga kalukuhan ko po dito maraming salamat po" 
+
+						Lumipas ang ilang buwan my tumawag sa akin unknown number.
+
+						:Hello ? anak ? sabi nang kabilang linya 
+
+						:po ? sino po sila?? tanong ko nito.
+
+						: anak si mama ito,  ina ni Henrey Birthday ko na nextweek pwede ba kita ma imbita rito sa bahay ? 
+
+						:biglang lumakas ang kaba nang dibdib ko . 
+						po ? mama ikaw pala , opo opo pupunta po ako jan , maraming salamat po. sabi ko nito na walang humpay ang saya ko . 
+
+						dati palang mama na ang tawag ko sa mama ni Henrey dahil close na kami nito. 
+
+						Hindi na ako maka pag hintay nang next week excited na akong makita si Henrey 
+
+					
+					<center>
+				    <h1>CHAPTER 3</h1>	<h2>
+					BIRTHDAY</h2>
+					</center>			
+					
+					At dumating rin ang araw na pinaka hinihintay ko ang kaarawan nang mama ni Henrey simple lang ang damit ko kulay puti ito na bumagay naman sa akin at isinama ko ang kapatid kong lalaki dahil nahihiya akong magpakita sa kanila at may dala akong regalo para sa mama ni Henrey. 
+
+at nang dumating na kami sa bahay nila Henrey nakita agad kami nang kapatid ko nang mama niya kaya pinapapasok kami agad.
+
+Happy Birthday po mama bati ko nito at binigay ang regalo ko para sa kanya.
+
+naku nag abala kapa nak , pero maraming salamat sa regalo ha. 
+
+oke lang po , kumusta na po kayo ma ? namiss kita ma sabi ko nito. totoo naman namiss ko talaga mama ni Henrey kasi mabait ito sa akin pinapakain ako , binigyan nang damit at kahit ano pa , kaya namiss ko talaga siya. 
+
+ito anak mabuti naman , matagal rin kita hindi nakita ha , hindi kana dumalaw sa akin simula nong nag break kayo ni Henrey.
+
+Sorry po ma , nakapagtrabaho po ako nang maaga eh tapos na destino pa sa malayo kaya hindi na ako naka bisita sayo .
+
+maraming salamat po sa pag imbita sa akin mama ha , nag file lang po talaga ako nang leave para dito eh hehe . sabi ko nito.
+
+ganun ba nak pasensya ha nag leave kapa tuloy. 
+
+naku oke lang po masaya nga po ako naka dalaw po ulit ako rito eh. . masaya kong sabi.
+
+lalo kang gumanda nak , pag nakita ka ulit ni Henrey baka ma inlove ulit siya sayo, biro nang mama ni Henrey
+
+ikaw talaga ma hindi na yon may iba na yon. sabi ko nito na nahihiya. 
+
+Sinong may iba ? biglang may lalaking boses na nag sabi nito sa likod ko. at kinabahan ako nang sobra dahil alam ko ang boses nato. 
+
+
+oh Henrey anjan kana pala ! hali ka kausapin mo muna ang bisita ko. sabi nang mama ni Henrey at kumindat pa ito sa akin . 
+
+abat si mama talaga sinadya niya talaga to ba hayy nako. sabi ko nalang sa sarili ko. 
+
+ahh ate mauna na akong kumain ha nagugutom na ako eh , usap muna kayo ni kuya hehe sege. at iniwan na talaga ako nang butihin kong kapatid. 
+
+Kumusta kana ?? tanong ni Henrey sa akin 
+
+ah ako ??? ohh ito oke lang , kinabahan kong sagot nito at parang kamatis na ang mukha ko dahil feeling ko nag init ang mukha ko . 
+
+lalo kang gumanda Aleah walang prinong sabi nito sa akin . 
+
+Ha ? ako naman itong hindi mapakali naku salamat.. 
+
+at binigyan niya ako nang plato at kutsara sege kain ka muna baka nagutom kana at mag bibihis pa ako dahil naka uniform pa ako eh. 
+
+
+
+Henrey P. O. V
+ako si Henrey 4th year na ako at malapit nang gagraduate , may nililigawan akong ibang babae ngunit itinigil ko ito dahil parang hindi ko talaga siya ganun ka gusto , at dahil hindi pa rin ako naka move on sa ex ko na si Aleah.
+
+nong sinabi ni mama na iimbitahin niya si Aleah sa birthday niya , lumakas bigla ang kaba nang dibdib ko after a year mahal ko parin si Aleah kahit may kasalanan pa ito sa akin ngunit ganun parin eh mahal ko pa rin siya siguro na miss ni mama si aleah eh magkasundo sila dati kaya inimbita niya ito., 
+
+at nang kaarawan na ni mama narinig ko ang pag uusap nila mama , lalo siya gumanda nakita ko sa salamin ang reflection niya, dahil nasa likod lang ako sa kanya habang nag uusap sila ni mama at sumabat na ako dahil sa sinabi niyang may iba na ako.
+
+pagkatapos kong mag bihis pumunta agad ako kay Aleah dahil gusto kong sulitin na andito siya ang ganda niya pa rin para siyang anghel lalo nat sa soot nitong puti na sobrang bagay sa kanya , hayyy gusto ko siyang yakapin. naka tulala na lamang ako na papalapit sa kanya habang kumakain ito.
+
+pst ! oke kalang ? tanong nito sa akin at bigla akong natauhan .
+
+o. o oke lang sabi ko nito at kumuha na rin nang plato at kutsara at kumain na rin ako at umupo sa tabi niya. 
+
+pagkatapos namin kumain nag uusap pa kami ni Aleah tinatanong ko ito nang kahit ano at napag alaman ko na single pa rin pala ito kaya sobrang saya nang puso ko. 
+
+hiningi ko ang cellphone number niya para makontak ko siya at inalam ko kong saan siya nag tatrabaho at ang layo nang lugar niya sa palawan siya na destino..
+
+
+ALEAH P. O. V
+
+pagkatapos nang araw nang kaarawan ni mama kinaumagahan bumalik agad ako sa palawan dahil may trabaho na nag hihintay sa akin. 
+
+araw-araw na kami mag ka text ni Henrey, at hindi na ako sumasama sa mga gala sa mga kasama ko sa trabaho , at araw-araw ako kinamusta ni Henrey tumatawag din ito palagi ramdam ko na parang bumabawi na ito sa akin hanggang sinabi niya na manligaw ulit ito sa akin , wala naman akong problema kahit hindi pa siya mangligaw eh sasagutin ko siya agad ! charr lang !! ehh ganun talaga mahal ko pa siya eh .. 
+
+at nang graduation niya hindi ako naka attend dahil may meeting kami..at naiintidihan niya naman ito. ngunit may regalo naman akong pinapadala sa kanya. 
+
+kina umagahan may naghahanap sa akin sa office pag labas ko nagulat ako dahil sa gwapo nitong mukha at may dala pa itong bulaklak at icecream na flavor quezo.
+
+shocks bakit ka andito ? gulat kong tanong nito.
+
+namiss na kita ehh, at hindi ka umatend sa graduation ko kaya ako na ang pumunta sayo dito. sagot naman nito
+
+at niyakap ko siya nang mahigpit namiss man din kita sorry talaga ha napaka busy talaga sa trabaho ko eh . sabi ko nito
+
+oke lang naiintindihan naman kita aleah sagot nito. 
+
+nag kuntak agad ako sa client ko para makahanap nang apartment na matutuluyan niya ako na ang nag bayad total ako naman ang may trabaho. gusto niya siya na ang mag bayad ngunit ako na ang nag insist ako itong binisita niya ehh. . 
+
+inihatid ko siya sa apartment, dito ka muna ha babalik ako dito mamaya pagka tapos nang trabaho ko. 
+
+oke mag hihintay ako sayo ha. sagot naman nito. 
+
+masaya ako sa trabaho ko at excited na matapos ito dahil naghihintay si Henrey sa akin.
+
+alas syete na nang gabi natapos ako sa trabaho ko at dali dali akong pumunta sa apartment nang pag pasok ko may naka handa na napagkain.
+
+halika umupo kana rito, bumili na ako nang pagkain natin baka nagugutom kana sabi nito sa akin. 
+
+naku maraming salamat Henrey ha sakto gutom na rin ako , at kumain na rin kami pagkatapos ay niligpit namin ang pinagkainan namin at umupo sa sofa at nag uusap.
+
+Ano ba ang sadya mo at andito ka Henrey tanong ko nito. 
+
+gusto kitang e surprised kaya hindi na ako nag sabi sayo na dadalawin kita , Aleah..
+
+hmmm o. o na , na surprise na ako kasi ang layo dito eh at pumunta ka talaga kaya na appreciate ko Henry maraming salamat ha. sabi ko nito. 
+
+gusto ko lang sana masagot mo ang mga tanong ko in personal ayoko sa cellphone lang kasi. sabi nito na parang kinakabahan. 
+
+ano naman iyan at kailangan pa sa personal ang sagot ? tanong ko na walang idea kong ano ito. 
+
+Pwede ba kita maging Girlfriend ulit Aleah ? wala eh , ikaw parin talaga ang mahal ko sinubukan ko naman mangligaw nang iba eh,  ngunit ikaw parin talaga hinahanap nang puso ko , sorry kong matagal akong bumalik sayo ,.
+
+napaluha ako sa sinabi niya , nagpapasalamat talaga ako sa panginoon dahil binalik niya sa akin si Henrey.
+
+sa sobrang saya ko , sinagot ko siya nang o. o at hinalikan ito ngunit hindi naman matagal smock kiss lang. 
+
+bigla itong namula sa ginawa ko at hinalikan niya rin ako nang ganun rin smock kiss. 
+
+nagka titigan kaming dalawa , habang ako ang titig ko ay nasa mapupungay niyang mga mata at bumaba sa mapupula niyang labi at ganun rin siya sa akin at bigla niyang sinabi sa akin 
+
+"pwede ba kitang ma angkin ulit ?" 
+
+o. o siya ang unang lalaki na umangkin sa akin.
+
+SPG ALERT
+hinalikan ko siya bigla at ganun rin ito sa akin na para bang wala nang bukas, bawat halik namin ay ramdam ko ang sobrang pagka miss namin sa isat-isa. 
+
+ipinasok niya ang dila niya sa baba ko na parang may hinahanap at ako naman itong isinipsip ang dila niya at ang mga kamay niya ay unti unting pumasok sa loob nang damit ko at parang may hinahanap at nang mahanap na niya ay pinisil pisil niya ang dalawa kong to***y 
+
+ahhhhhhhh,, ang sarap... na sabi ko nalamang ito na parang nag liliyab ang katawan ko sa ginawa niyang pag pisil ahhhhhh shiit..
+
+Hinubad ni Henrey ang mga damit ko pati na ang bra at panti ko , tinignan niya lamang ako at tinabunan ko ito dahil nahihiya ako sa kanya ,
+
+huwag mong tabunan gusto kong makita ulit huwag kang mahihiya akin ulit ito malambing niyang sabi sa akin, 
+
+at dali dali niya rin hinubad ang lahat nang damit niya.
+
+hinalikan niya ulit ako at hinalikan niya ang leeg ko papunta sa toto* ko at sinipsip niya ang isa kong to*** at ang isa niyang kamay ay nasa kabila kong toto* hindi ko mapigilan ang sarili ko na mag ingay dahil sa sarap na pakiramdam,.
+
+tang ina ang sarap ! shiiiit , ahhhhhhhhh, ahhhh
+at ang isa naman ang sinipsip niya ahhhhhhh ang sarap ,,, ahhhhhh
+
+ang isa niyang kamay ay bumaba sa masilang parte nang katawan ko at ipinasok niya ang tatlo niyang daliri,,,ahhhhhhhhhhhh lalo itong sumarap at hindi parin siya tapos sa pag sipsip nang toto* ko shitttt shiit labas pasok ang mga daliri niya hindi ko na alam ang gagawin ko , sobrang sarap sa ginawa niya sakin ,,, ahhhhhhhhhhh
+
+bumaba ang mukha niya sa masilang parte nang katawan ko at binukaka niya ang mga hita ko , hinalikan niya ito hanggang sa ipinasok niya ang mga dila niya at sipsip ito habang ang daliri niya ay labas pasok, ahhhhhhhhhhh shhhiiitttt Henrey ang sarap,, ahhhhhh hindi ko mapigilan ang saliri ko sa sobrang sarap kaya ang bohok niya ay nasabunot ko ito ahhhhhhhhh ang sarap 
+
+ahhhhhh malapit na ako shiit shiiit ahhhh , sege e labas mo lang yan sabi nito at nang lumabas na ayyy sinisipsip niya ito , ahhhhhhhhhhh shhhiitt ahhhhhh,,,,
+
+ngumisi ito,,,,akala mo tapos na ako ,??? sabi nito.... at bigla niyang pinasok ang pagka lalaki niya sa akin.
+
+ahhhhhhhhhhhhhhhhhhhh, Henrey ang laki ahhhhhhhhhh, dahan , dahan niyang nilabas masok ang pagka lalaki niya.
+
+shiit ang sarap Aleah, ahhhhhhhhhh,,
+,
+dahan, dahan Henrey masakit ahhh, shiit bat ang laki na nitooo... ahhhh huhuh... 
+hanggang sa nawala ang sakit at napalitan nang sarap , kaya lalong bumilis ang pag labas pasok nito habang ang mga palad niya ay hinimas himas ang mga toto* ko ... 
+
+shiit!! shiiit !! ang sarap mo parin aleah shhiiit ahhhhhh ang sarap ahhhhhhhhhh akin lang ito ha , ahhhhhhh ahhhhh
+
+o. o Henrey sayo lang ito ahhhhhh ahhhhhhhh... ahhhhhhhhhh.. shiit bilisan mo pa ! ahhhhhhh
+
+o. o bibilisan ko pa ahhhhhhh..... ahhhhhhh
+malapit na ako aleah,
+
+ako rin , sabay tayo Henrey ahhhhh.. shiitt ahhhhhhhhh sege paaaaa ahhhhhhhhhhh
+
+hanggang sa malapit na siyang labasan kaya hinugot niya ang kanya at ipinutok sa labas nang parte ko ,,,,,,,,,, ahhhhhhhhhhhhhhhh, at hinalikan niya ako ulit. I love you so much Aleah... I love you to Henrey.
+
+hindi pa siya tapos kinarga niya ako papuntang kwarto, at inilagay sa higaan at ipinasok niya ulit ang armas niya , ahhhhh nag init ulit ang katawan ko shiit Henrey hindi kapa tapossss ?? ahhhhhh
+
+namiss kita nang sobra Aleah hinding hindi kita tatantanan, nilabas pasok niya ulit ang armas niya ahhhhhhhhhh
+
+aleah ang sarap mo sobraaahh ahhhhhhhhhhhhhhh, ahhhhhhhh, at binaliktad niya ako na parang dog style,, lalong sumarap ito shiiittttt shhhiittttt, lakasan mo pa Henrey at nilakasan niya pa ang pagpasok , labas ahhhh ahhhhhh yess yessss ! 
+
+please say it again my name aleah , bulong nito sa akin at dinahan dahan ang pag pasok labas. .
+
+please HENREY do it faster!!!! at nilakasan niya pa itoooo ahhhhhhhhhhhhhhhh ang sarap mo Henrey ahhhhhhhhhh ahhhhhhh lalo itong gumana ,,, 
+
+
+hindi niya pa ito hinugot at dinala niya ako sa cr at naka tayo nanaman kami, ene open niya ang shower at nabasa kami pero lalo itong gumana sa pag labas pasok nang armas niya... 
+
+ahhhhhhh aleahhh hindi ako magsasawa na angkinin ka mahall ahhhhhh ang sarap mo ahhhhhhh ahhhh ahhhhhhhh ,,, hmmmmmmm ahhhh.. 
+
+lalabasan na ako Henrey tang. ina  mo ang sarap mo ahhhhhh...
+
+sege lang ilabas mo lang yan aleah ,,, hindi pa ako tapossss ahhhhhhh ..
+
+at nilabas ko na ang katas ko at, hinugot niya ang kanya at sinipsip niya ang mga katas ko ahhh ang sarap mo aleah ahhhhhhhhh ako itong nanginginig na ang mga binti shiitt .. ahhhh... wala siyang sinayang sa katas ko shiit Henrey inubos mo talaga...
+kaya ako naman ito, isinubo ko ang armas niya ahhhhhhhhhhhhhhhhhh aleah ang init nang bibig mo ahhhh ang sarap kinuha niya ang bohok ko at lalo niya pa ito idinutdot ang ulo ko sa armas niya.. shiit alam mo pala ito ang sarap aleah bilisan mo aleah ahhhhhhhhhh... sarap aleahhh ahhhhh.... 
+
+pinahiga ko so Henrey sa bathtub at ako ang pumatong at ako naman ang nag taas baba sa armas niya, nasarapan ito sa ginawa ko ang isa niyang kamay ay pinisil pisil ang aking isang toto* at ang isa ay sinipsip niya lalo tuloy akong gumana sa pag taas baba nang akin shiit.. shiiit bilisan mo aleahhh ang sarap ahhhhhhhh ... 
+binilasan ko naman ito ahhhhhh ang sarap talaga ahhhhh Henrey ahhhhhh
+
+hindi naka tiis si Henrey siya na ang nag drive ngunit nasa taas parin niya ako ,,,
+
+malapit na ako aleahhh ang sarap mo ahhhhh ahhh ahhhh ahhh ahhh, ahhhh ahhh ahh.. lalo niiya binilisannn hanggang sa nilabas niya ang katas niya ahhhhhhhhhhhhhhhhhhhhh....
+hinugot ko agad at sinipsip ko rin ang katas niya.. ahhhhhh ... sarap Henrey pagkatapos ay hinalikan ko siya i love you Henrey,, i love you too aleah.. 
+pagkatapos ay nagbihis na kami at natulog ngunit nasundan pa iyon hanggang mag umaga na. 
+ 
+					
+					
+					<center>
+				    <h1>CHAPTER 4</h1> <h2> At Peace & Struggle </h2>	
+					</center>	
+					
+					My heart , I feel at peace kahit mabuntis man ako sa lalaking ito tanggap ko dahil alam ko secured ako nito at papanagutan ako nito , dahil alam ko mahal ako nang taong ito at ganun rin ako sakanya , kaya nagpapa salamat ako sa panginoon binalik ulit siya sa akin. "ngayon masasabi ko na ang otak ko at ang puso ko ay at peace dahil sa lalaking ito".
+
+hindi ako ganito sa kahit sinong mga lalaki nang mga nakilala ko , para lang silang bagyo na dumaan sa akin na parang sinisira nila ang buhay ko. "ngayon masasabi kong buo na ako" 
+
+
+Lumipas ang mga buwan at isang taon naging matatag ang relasyon namin , kahit napaka busy ko sa trabaho ko may oras parin ako sa pagtawag at pag text sa kanya minsan , pinuntahan ko rin siya sa kanila minsan siya naman ang dadalaw sa akin hanggang sa naka hanap na siya nang trabaho at naging madalang nalang ang pag bisita niya sa akin ngunit oke lang naiintindihan ko naman tatawag parin naman siya sa akin.
+
+hanggang may isang gabi natutulog ako , napanaginipan ko ang mga ibat ibang lalaki na humalay sa akin , na iyak na lamang ako gusto kong kumawala sa kanila, kahit pilit kong sinabi sa kanila na tama na , hindi parin sila tumigil , hanggang sa nagising lamang ako na may luha saking mga mata , at dali- dali akong pumunta nang banyo.
+
+naligo ako kahit hating gabi na , kinuskus ko ang buong katawan ko habang ginagawa ko iyon ang nasaisip ko ang dumi dumi ko , sinabunan ko ito nang paulit-ulit na iyak na lamang ako sa mga pinagagawa ko " Aleah ang dumi dumi mooooo hindi ka pwede kay Henrey kinuskus ko ito nang kinuskus hanggang parang namanhid ang katawan ko sa pinagagawa ko. 
+
+kinaumagahan nag file ako nang leave , dumalaw ako kay Henrey sa bahay niya masaya ang kanyang ina na dinalaw ko sila , at ipinaghanda ko sila nang pagkain.
+
+pag uwi ni Henrey na surpresa ito nang makita ako.
+
+bakit hindi ka nag sabi na uuwi ka mahal sinalubong sana kita sa Pier malambing na sabi nito sa akin sabay halik sa labi. 
+
+oke lang mahal , gusto lang kita e surprised eh , hali kana at mainit pa ang mga linuto ko.
+
+anak ma upo kana masarap tong mga luto ni aleah sabi nang ina nito. 
+
+na miss lang kita Henrey kaya binisita na kita busy muna rin kasi . pagtatampo kong sabi nito
+
+oo kaya nga sorry na , susunod bibisita ako sayo ha alam muna bago pa ako sa trabaho hindi pwede mag leave leave. 
+
+ano ba kasi trabaho mo ? 
+
+secret, surprised ko nalang sayo haaaa.. huwag kana lang makulit oke ?????? 
+
+ano pang magagawa ko ? OKE ? sagot ko nito. 
+
+
+at nang lumipas ang mga buwan ganun parin busy sa trabaho , at gabi-gabi na paulit ulit nalang ako binabangongot sa nakaraan ko gabi gabi rin ako naliligo , kaya nag desesyon na akong sabihin ni Henrey ang nakaraan ko. 
+
+
+
+
+
+
+
+
+Author POV.
+maraming salamat po sa lahat nang my Dearest readers ko 😘🥀 sana magustuhan nyo po ang kwento ko. 
+
+********************************************
+sa tingin nyo matanggap kaya ni Henrey ang secreto ni Aleah ? anong sa tingin nyo  ? comment lang po at huwag nang mahiya. 😘
+
+
+					o. o alam ko ang totoo Rhea huwag kang mag alala Fake lang yan. sabi nang princesa na pinakalma ito.
+					
+					
+					<center>
+				    <h1>CHAPTER 5</h1> <h2> Break Up </h2>	
+					</center>
+					
+					Nag file ako nang leave dahil handa na akong sabihin lahat nang secreto ko kay Henrey, umuwi ako at nakipag kita ako sa kanya sa plaza.
+
+Sakto dadalawin sana kita sa palawan Aleah sabi ni Henrey. 
+
+Bakit ? may kailangan ka sa akin ? 
+
+Hindi ko alam kong paniniwalaan ko sila or ni kahit sino or sayo,  ang mga hindi magandang mga sinasabi nila tungkol sayo. sabi nito. 
+
+hindi ko na rin alam ang nararamdaman ko at kinakabahan na ako sa mga sinabi niya sa akin parang may alam na ito sa nakaraan ko . 
+
+Totoo ba na ibat-ibang lalaki ang mga naka sex mo Aleah ? tanong nito parang pakiramdam ko ay guguho na ang mundo ko . 
+
+natamimi ako sa tanong niya. 
+
+Sumagot ka Aleah ! galit nitong sabi. 
+
+tumulo bigla ang mga luha ko . 
+
+I'm sorry Henrey senecreto ko ito sayo , I'm sorry, sasabihin ko naman talaga sayo eh kaya lang naunahan ako nang takot , na baka iwan mo ako Henrey, I'm really sorry hindi parin tumigil ang mga luha ko. 
+
+at naluha na rin siya ,
+
+Alam mo ba na ikaw lang ang babae na naka sex ko Aleah ? kahit nag break tayo non , wala akong ibang babae na nakuha aleah ikaw lang ! nasasaktan lang ako aleah sa mga pinagagawa mo sa sarili mo .
+
+O. o kasalanan ko lahat Henrey! oo naging mahina ako ! oo naging adik ako nito dati , ni kulang na nga lang mag drugs ako eh , nalulung ako nito at sa alak kaya pasensya na ito lang naka pag pasaya sa akin dati eh , wala ehhh sobrang lungkot ko dati , dahil sa pamilya ko , at dahil sayo pakiramdam ko pasan ko ang buong mundo , hindi parin natigil ang mga luha ko sa pag patak. 
+
+hindi ito alam nang pamilya ko ! ang alam lang nila sobrang lakas ko ! na kaya ko lahat ! hindi nila alam na ganito na ang mga pinaggagawa ko. 
+
+"hindi nila alam na kailangan ko sila kailangan ko ang guidance nila at ang pag mamahal nila at ang pagmamahal mo"
+
+
+kasalan ko na lahat Henrey naging mahina ako pero pinag sisihan ko na iyon saksi ang panginoon henrey simula nong nagbalikan tayo please maniwala kanaman oh...
+
+Hindi ko na intindihan ang mga rason mo Aleah, I'm sorry mag break muna tayo.. sabi nito at biglang umalis
+
+at parang gumuho ulit ang mundo ko ni hindi tumigil ang pag iyak ko , sumabay rin ang ulan. 
+
+kinabukasan bumyahe agad ako papuntang palawan , ayoko nang magmaka awa , nagawa ko na dati yon , minahal ko siya nang totoo inurong ko lahat nang mga masamang gawain ko para sa kanya wala na akong magagawa pa kong iyon ang gusto niya masakit man pero tatanggapin ko iyon .. 
+
+
+					<center>
+				    <h1>CHAPTER 6</h1><h2> New Life </h2>
+					</center>
+					
+					Ma'am aleaaaaahhhh ! tawag sa akin nang ka closed ko kasama sa trabaho. 
+
+bakit , bakit ? ang aga sumisigaw ka ma'am Michelle? tanong ko nito.
+
+Ma'am hinahanap ka ni sir Manager natin may sasabihin siya sayo na importante. 
+
+Sir Manager tawag niyo po ako ?? 
+
+Ma'am Aleah ikaw ang ipapadala ko sa US maganda ang performance mo , sa mga clients, maganda rin ang pag handle mo sa mga centers , maganda ka rin mag explain sa mga clients at higit sa lahat maganda ang performance nang mga clients mo lahat bayad at marami ka na rin mga clients kaya ikaw ang ipapadala ko sa US para mag aral para sa magiging Area Manager.
+Ho ? kailan naman po ? 
+
+bukas nang umaga ang flight mo may ticket kana diba may passport kanaman pina kuha ko kayo lahat niyan.
+
+po ? ang bilis naman po ? tanong ko nito
+
+actually kahapon ko pa sana sabihin eh nag leave ka . ganun talaga e grab mo na Aleah minsan lang to. pagkatapos nang Area Manager maging Regional Director ka rin wag mo kaming kalimutan ha ? biro nito. 
+
+naku , hindi ko po kayo makakalimutan sir maraming salamat po sa magandang opportunity po. 
+
+
+kaya nag handa na ako para bukas sa mga dadalhin ko 2 years lang naman daw yon tapos may allowance naman daw ako don kaya go na ako don. sakto heart broken ako mag he heal din tong puso ko. 
+
+gagawin ko lahat para sa future ko pagbubutihin ko ang hinaharap ko kong dati apaka down ko ngunit kinaya ko naman lahat kahit may hindi akong magandang ginagawa ngayon pagbubutihin ko pangako ko iyan sa sarili ko. 
+
+kinabukasan maaga akong nagising at nag handa , maaga rin nagising si ma'am Michelle.
+
+Ma'am mag iingat ka don ha , vedio call ka sa akin ha , na add ko na bago mong account at sana maka move on kana sa kanya sabi pa nito. 
+
+natawa na lamang ako , sa mga sinabi niya , nasabihan ko na siya kahapon sa lahat kaya alam na niya na hiwalay na kami ni Henrey de activate ko na ang old account ko sa fb at bago na ngayon at gusto ko nang privacy para  walang nakaka alam sa mga ganap nang buhay ko. 
+
+Oo ma'am copy po, maraming salamat ha huwag kang mag aalala tatawag parin naman ako sayo wala akong ibang kaibigan eh bukod tangi ka lamang Ma'am sabi ko nito. 
+
+
+pagkatapos kong mag handa lahat lahat umalis na agad ako ayokong ma late . 
+
+
+HENREY POV.
+Kinabukasan nag file ako nang leave parang may pakiramdam akong hindi maganda eh . 
+
+pagkatapos niya sinabi sa akin lahat ni Aleah nag react agad ako , alam ko naman past is past eh nasasaktan lamang ako sa mga pinagagawa niya, mabuti nalang hindi siya nabuntis sa mga gagong iyon , mahal ko pa rin naman si Aleah eh , kahit anong gawin ko siya at siya parin ang hinahanap nang puso ko , tanggap ko ang lahat sa kanya dahil naka raan na yon at hiwalay kami non  kaya wala akong karapatan na magalit sa kanya. 
+
+Hindi ko alam pero habang bumabyahe ako papuntang palawan , may masama talaga akong pakiramdam eh , gusto kong humingi nang tawad kay Aleah , sana hindi pa huli ang lahat. 
+
+pag dating ko sa office nila nakita ko yong kaibigan niya sa trabaho niya kaya tinanong ko ito. 
+
+Ma'am Michelle magandang araw po,  anjan po ba si Aleah ? gusto ko lang po maka usap siya.
+
+Naku sir ! kahapon pa ang flight niya bakit po ? 
+parang bumigat ang damdamin ko sa narinig ko. 
+
+anong flight ma'am ? tanong ko ulit nito. 
+
+sir may maganda kasing opportunity para kay ma'am Aleah po sa US siya po ang napili nang manager namin para mag aral para maging Area Manager po , 2 years po iyon. 
+
+biglang tumulo ang nga luha ko. 
+
+ma'am gusto ko lang naman humingi nang tawad eh , nag react agad kasi ako pero mahal ko naman siya eh , hindi ko na rin siya makontak pati fb niya naka de activate hindi ko na ma search.
+
+sir bibigyan nalang kita nang bagong account niya pero sir please, huwag mo muna siya guluhin ha mag aaral pa siya don eh para naman iyon sa kinabukasan niya. sabi nito.
+
+alam mo sir napaka bait niyan ni Ma'am Aleah alam ko ang mga pinag dadaanan niyan , oo may mali naman talaga siya pero nakaraan nayon sir , hindi basta basta ang mga pinag daanan ni ma'am sir napaka fighting po ni maam sa pamilya sa trabaho po mga problema kinaya niya sir. 
+
+pinagdasal ka talaga niya sir , na kong mag balikan kayo maging matino na ang buhay niya at ginawa naman niya iyon sir lagi na siya dito sa office, hindi na sumasama sa amin sa labas , talagang mahal ka non sir .
+
+dati lagi namin yan kasama sa lahat nang inuman at sa gala , marami rin mga manliligaw jan , muntik na nga iyan ikasal eh kasi may nag proposed sa kanya isang engineer pero wala eh sabi niya hindi katalaga niya makakalimutan mahal ka non sir. 
+
+kaya nalungkot ako nong sinabi niyang nag hiwalay na kayo , natakot lang naman siya eh kaya hindi niya magawang sabihin ang lahat. sa katunayan sir gumawa yan nang dummy account para may update siya sayo dati. sabi nito.
+
+lalo tuloy akong nalungkot sa mga sinabi nito hindi ko akalain ganun ang mga pinag daanan niya sa buhay.
+
+pag uwi ko sa bahay, umiyak na lamang ako ang lungkot naman nito , kasalanan ko lahat eh , hindi ko man lang dininig manga paliwanag niya ang sakit naman nito.. huhu
+
+nakita ako ni mama.
+
+anak bakit ??? anong nangyari?
+
+mama huli na ang lahat , bakit kasi hiniwalayan ko pa mama ehhh .. wala parin tigil ang mga luha ko 
+ 
+bakit anak ? ayaw na ba ni Aleah sayo ?? 
+
+mama nasa US na si Aleah 2 years siya don , hindi man lang ako naka hingi nang tawad mama .. 
+
+ano ? nag abroad si Aleah ??? ang layo naman non. 
+anak kong kayo talaga ang itinadhana kayo talaga anak , kung mahal mo ede hihintayin mo siya anak,
+
+pag butihin mo ang sarili mo, e handa mo ang future nyo, nang pagdating nang panahon kong kayo talaga ede kayo talaga anak . 
+
+tumigil ako sa pag iyak , tama tama si mama , kaya pag bubutihin ko ang sarili ko para sa future namin.
+
+gumawa ako nang bagong account sa fb para my update ako sa kanya ginawa na niya ito dati kaya, gagawin ko rin ito. 
+
+ang ganda niya sa mga post niya sana maging masaya siya doon at mag focus sana walang mga lalaki na umaaligid kay aleah huhu ang ganda pa naman niya hayyys... nalungkot ako bigla naalala ang ganda pala nang mahal ko baka may manligaw sa kanya sana hindi niya sasagutin.
+
+					
+					
+					<center>
+				    <h1>CHAPTER 7</h1><h2> Ang Pagbabalik </h2>
+					</center>
+					
+				nakalipas ang dalawang taon
+
+Sinalubong ako nang pamilya ko at kaibigan ko na si ma'am Michelle sa airport grabe after 2 years naka balik na rin ako dito namiss ko rin ang pinas. 
+
+anak deretso ka sa bahay nag handa kami para sayo anak sabi ni mama , namiss ko rin si mama ko . 
+Ma'am Aleah guess who , my naghahanap sayo nong pag alis mo . sabi ni Maam Michelle.
+
+eh sino naman ??
+
+Si sir Henrey , hinahanap ka ma'am
+
+talaga??? yon nalang na tanong ko bakit kaya.
+
+naiyak pa nga iyon ma'am eh .. tanong ko lang may nanligaw sayo sa us maam ? 
+
+meron naman pero , wala focus ako sa study ko gusto ko mag focus sa future ko ma'am disturbo lang mga ganyan sagot ko nito. 
+
+ahh kong liligawan ka ulit ni sir sasagutin mo ?? tanong ulit nito. 
+
+bigla akong natahimik sa tanong niya actually hindi parin naman ako naka move on sa kanya pero hindi naman sa gustuhin ko ulit magka balikan kami atleast kumalma na ang puso ko hindi na masakit. 
+
+ito talaga ang kulit wag nanga natin pag usapan siya ma'am.. 
+
+okeeeyyyy sabi mo ehhhhh.... 
+
+naka lipas ang dalawang araw bumalik agad ako sa trabaho sinurpresa ako nang mga katrabaho ko may handa pa sila .
+
+Congratulations ma'am ikaw na ang bagong Area Manager nang Manila Branch sabi nang CEO nang Bank. 
+
+Maraming salamat po sa pag titiwala sir. 
+
+Oke lang yan alam namin na kaya mo ang lahat Ma'am. sunod nito pag ma hit mo ang Target at maganda ang pangangalakad mo ikaw na Regional Director ma'am. 
+
+maraming salamat po sir nang sobra. 
+
+pagkatapos nang lahat nagpatawag ako nang meeting, lahat nang mga Manager.
+
+at nag sitipon na sila sa opisina , nag pray muna kami bago nag simula. 
+
+Oke mga Ma'am and Sir ako nga pala si Ma'am Aleah Fernandez ang bago ninyong Area Manager ganito dapat niyo gawin , lahat nang mga Ao niyo ay dapat naka report file para matignan natin kung sino ang mahina sa sales at my maliit na client at maraming hindi nag bayad para ma monitor natin sila kung sino mga mababa dapat natin tulungan nang mga strategy,  naging manager tayo syempre meron tayong mga idea na ikaka buti sa ating companya kaya tulungan natin sila oke ?
+gagawa ako nang Group Chat para doon niyo e sesend ang mga report and every 5 pm hihingiin ko iyon at sana maki pag cooperate kayo salamat po. sino may mga tanong jan ? 
+
+may isang nag salita na manager si sir Alex
+
+Ma'am kailangan po ba talaga ang report na yan every 5 pm ? 
+
+Yes sir , para ma monitor po natin , kailangan po talaga sir para kung may problema is ma actionan agad. 
+
+tinignan ko ang reports nang Manila at ang baba po nito kompara sa Cebu po. hindi po ito pwede kailangan natin nang trabaho diba ? so gagawin po natin ito po. sana po naintindihan niyo. 
+may tanong pa po ba ,?
+
+"wala na po ma'am" sabay sabay nilang sabi. 
+
+oke kung ganun tapos na ang meeting natin mag meryenda muna kayo bago magsi uwian.  
+
+maraming salamat ma'am sabi nila. 
+
+lumipas ang buwan naging abala na ako sa trabaho ko , bumibisita ako sa ibat ibang lugar para kumustain ang mga unit nito at sa bank naman para ma monitor ko at para kong mag tanong ang CEO ay may maisasagot ako. 
+
+
+
+
+
+					
+					<center>
+				    <h1>CHAPTER 8</h1>	<h2> Ang Pagkikita Ulit </h2>
+					</center>
+		
+					Year 2022
+
+Lumipas ang taon may natanggap ako na letter galing sa head office kailangan ko umattend nang Training para sa Regional Director.
+
+tika bago lang ako mag Area Manager ah bat kailangan ko pa ito hayssst kapagod naman. 
+at gaganapin sa Cebu ba byahe pa ako ulit hayssss ang layo naman. 
+
+buti bumisita ang Manager ko dati na si sir Rhyan at ngayon nasa Head Office narin siya na assiqn at si Maam Michelle.
+
+Hello dear may otang kapa sa amin , sabi nila 
+at masaya naman ako na dumalaw sila gabi na iyon at wala nang trabaho kaya kumain kami sa resto at nag inuman .
+
+o. o lebre ko naaaaa ..... 
+
+ayon ! sapol Michelle mag red horse tayo at empe , sabi ni sir Rhyan 
+
+Yes sir ! sagot naman ni Ma'am Michelle
+
+kayo talagaaaa pasasalamat ko na sa inyo iyan. 
+
+wala iyon tayo tayo lang mag tutulungan eh.. sagot naman ni sir rhyan.
+
+O nga pala may training akong pupuntahan sa Cebu para sa Regional Director sa lunes na iyon 1 week din yon. 
+
+talaga? training agad ?? tanong ni sir 
+
+O. O nga ehh kapagod nga eh .. pero wala akong magagawa ganon talaga.
+
+Shocks ! sa cebu talaga maam ? tanong ni maam Michelle.
+
+O. o bakit ? bat parang shock na shock ka talaga maam ? haha tanong ko nito 
+
+ahhh ehhh heheh wala naman ma'am enjoy ka don maganda don may mga pogi din heheh .. biro ni maam Michelle
+
+haha ikaw talaga ma'am wala pa akong oras niyan ma'am..
+
+hmmmm talaga lang ha ... sagot nito na parang may hinala. .
+
+oh sha inuman na nga lang tayoooo ...
+
+
+
+ AUTHOR POV.🥀
+hello my Dearest readers nag enjoy po ba kayo ? huwag lang po kayong mahiyang mag comment po at paki votes nalang po at follow sa account ko po "sobrang maraming maraming salamat po sa pag babasa meron pa pong kaabang abang na rebelasyon kaya basahin nyo lang po lahat maraming salamat po😘". 
+
+****************
+lumipas ang araw at dumating na ang lunes.
+nasa cebu na ako at na sa room na ako nang malaking building na ito na pag mamay ari sa kompanya ko. 
+
+at nang 8 am na nag simula na ang training ipinakilala na ang mga Regional Director sa Luzon Visayas at Mindanao para mag guide sa amin ngunit nasa isang tao lamang ang titig ko. 
+
+teka si Henrey ba iyon ? titig na titig ito sa akin.. hindi hindi namalik mata lang ako kaya pinunasan ko ang mata ko pag tingin ko ulit siya pa rin ang nakikita ko kaya kinurot ko ang braso ko , hoyyyy Aleah nanaginip ka ba nang gising ???? gising na gising..... sabi ko sa sarili ko. 
+
+nang biglang may lumapit sa akin at bumulong na boses lalaki at pamilyar ito. 
+
+"Hindi ka nananaginip Aleah" sabi nito at pag lingon ko si Henrey nga ito ang gwapo niya. lumakas bigla ang puso ko shit, ito nanaman toooo... puso ko tigil tigilan mo akooooo.. 
+
+ba bakit ka andito ??? dito ka nag tatrabaho ? tanong ko nito
+
+tumango lamang ito. "kumusta kana"? 
+
+"O. oke lang ako" sagot ko nito at mejo lumayo ako nang kunti sa kanya dahil naiilang ako sa kanya. 
+
+ngunit lumapit parin ito sa akin at bumulong pa "sobrang na mimiss kita aleah" sabi nito. 
+
+na ika pula na nang mukha ko. 
+buti nalang tinawag ito sa stage para mag speech at maraming mga babae ang nag papantasya nito. 
+
+ngunit ako dedma lang. kainis ! bakit siya andito kainis !! at nang mag hapon na natapos na ang training hindi muna ako kumain pumunta muna ako sa room ko dahil napagod ako, iniisip ko pa rin si Henrey gwapo pa rin ito ngunit erase erase aleah ! tinapik ko ang ulo ko. focus sa goal mo para sa future mo ! .. 
+
+kaya nag halfbath na ako pagkatapos ay nag soot na ako nang pampa tulog na manipis na tela na maputi na bumagay sa katawan kong puti rin. tatawag nalang ako para may mag hatid nang pagkain ko gusto kong mag pahinga muna .. 
+
+Nang biglang may nag door bell
+
+sino yan ???
+ma'am pagkain niyo po... 
+
+teka hindi pa ako nag order ah ..
+kaya binuksan ko ito ' at nabigla akong si Henrey  ang nag hatid nito at pumasok bigla. 
+
+teka asan yong lalaki nito hindi mo yon boses eh. tanong ko nito.
+
+hindi na yon importante , hindi ka kumain kaya ipinadala ko ang mga paborito mong pagkain . 
+
+oke ilagay mo lang jan mamaya na ako kakain ,pwede ka nang umalis at salamat. sabi ko nito 
+
+papunta na sana ako sa higaan nang bigla niya akong isinandal sa pader, 
+
+teka anong ginagawa mo Henrey???!
+
+ alam mo bang namimiss kita ha aleah ?! paos nitong tinig na tanong
+
+bakit ka umalis nang walang paalam ha ? alam mo bang muntik na akong mabaliw dahil sayoooo ? will baliw naman talaga ako sayo ehh sabi pa nito.  
+
+sira ka ba ?! eh hiniwalayan mo ako eh! kailangan ko pa bang sabihin sayo na aalis ako ? diba wala na tayo ?!! galit kong sabi nito.  
+
+ngunit bigla niya akong hinalikan nito. pumiglas ako sa halik niya , ano bang problema mo ?! 
+
+akin ka lang aleah at akin kalang ! sabi nito na hinalikan ulit ako
+
+SPG ALERT:
+
+kahit anong piglas ko hindi ko na siya mapigilan hanggang sa nawalan na ako nang lakas na pigilan siya  hinayaan ko na lamang siya , total namiss ko rin naman siya eh at mahal ko pa rin naman tong lalaking ito ! 
+
+bawat halik niya ay sobrang diin , talagang na mimiss niya ako nang sobra hanggang sa , ipinasok niya na ang dila niya na parang may hinahanap sa loob nang baba ko at hito naman akong hayok na hayok sinipsip ko ang dila niya , hmmmmmm ,,, bigla nalang akong gumawa nang tinig dahil sa sarap nang pakiramdam .
+
+ipinasok niya ang kamay niya sa loob ko at hinahanap ang toto* ko wala na akong bra at pante dahil matutulog na sana ako., kaya madali lang niya itong nahimas ahhhhhh shiiitttttt, hinimas niya ang dalawa kong bundok hmmmmmm.... hindi na siya naka tiis kinuha niya ang manipis kong damit at parang dumede pa ito sa bundok ko shiit ang sarap hmmmmmmmm  yon nalang ang lumabas sa bibig ko sinipsip niya ito kahit walang lumalabas na gatas nito, ngunit ang sarap sa pakiramdam nito ahhhh... ang isang kamay niya ay pumunta sa masilang bahagi sa baba ko at ipinasok ang daliri nito at nag labas pasok ito , shiiitttttt ahhhhh ,,, nasabunotan ko siya dahil sa sarap ahhhhh shiiit hindi ako naka tiis hinubad ko ang mga damit ni Henrey lahat at bumaba ako sa armas niya.
+
+akala mo ikaw lang marunong ha sabi ko nito na may pag hahamon.
+
+ipinasok ko sa bibig ko ang armas niya , at dinilaan at nilabas pasok ko sa bibig ko narinig ko ang bawat malalim na pag hinga nito at parang musika sa pakiramdam ang bawat lumalabas sa bibig niya para akong ginanahan sa narinig ko . 
+
+ahhhh aleah ang sarap nang bibig mo ahhhhh sege pa , ang init aleah ang sarap ahhhhhhhhhh shhiitt aleah lalo niyang idinutdot ang ulo ko , nabelaokan tuloy ako dahil sa laki nito , ngunit ang sarap pa rin lalo tuloy akong ginanahan pa '''' ahhhh aleah sege pa ahhhhh malapit na ako ahhh ahhh ahhhhhhhhhh linabasan na siya at sinipsip ko lahat nang katas niya shittt na miss ko ito ahhh..
+
+kinarga niya ako papuntang sofa akala mo ikaw lang haaaa panghahamon nito , 
+
+bumaba ang mukha nito papunta sa baba ko at ipinasok bigla ang mataas nitong dila ahhhhhhhhhh shiiiit ang sarap sobrang init na na nang katawan ko dinilaan pa niya lahat nang masilan kong parte at labas pasok ang dila nito sa loob ko , habag ang kamay nito ay nasa toto** koo ahhhh shiit, ang sarap lalo kong idinutdot ang ulo nito sa loob ko dahil sa sobrang sarap na ginawa niya sa akin hindi na ako naka tiis ipina tigil ko ito sa ginagawa at pina upo ito sa sofa at bigla kong pinasok ang kipyas ko sa armas niya sabay kaming gumawa nang tinig hmmmmmmmmm shhiit
+ngumisi ito tumingin sa akin ,,, habang pisil pisil nito ang dalawa kong toto* , ahhhhhh akin lang to aleah akin lang itoo sabi nito, 
+o. o sayong sayo lamang Henrey ahhhhhh lalo ko pa itong nilakasan nang taas baba , shit shit shit ang sarap mo aleah shiitttt ahhhhhh rinig ko bawat pag moan nito ,,, malapit na ako aleah ahhhhhhh hindi ko pa rin ito hinugot hanggang sa linabasan na ito ahhhhhh shiit , kinarga niya ako papuntang higaan ngunit hindi parin niya ito hinugot...
+
+hindi kita uurongan aleah 3 years kang nawala sa akin , iniasam asam ko ito aleah , ngayon wala kang kawala sa akin , linabas pasok ulit niya ang armas niya at sobrang sarap sa pakiramdam , ahhhhhhhhhhhhhhhhhhhhh shhht hmmmmmm faster faster Henrey ahhhh shit shit shiit... hmmmm ang sarap mo Henrey ahhhhhhhhh...
+
+wala nang ibang sasarap pa haaa ??.... ahhhh tanong nito 
+
+o. o wala nang ibang sasarap pa kaya bilisan mo Henrey sayong sayo lamang ito kaya ginanahan naman si Henrey kaya lalo itong bumayo , itinigil nya saglit at ibinaliktad niya ako na parang dog style, pag pasok niya sabay pa kami Hmmmm,,,,,, akin lang itoooo ahhhhhhh ahhh ahhhh shiit shiit shiittt linabasan na ako ngunit hindi pa rin siya tumigil ahhhhh ahhhh henrey ahhh ang sarap ahhhh ahhh...
+
+aleah wala nang ibang sasarap pa bukod tangi ka lamang ahhhhhh shhhhiiit ... ahhhhhh tumirik na ang mata nito sa sarap ahhhhhhh hanggang sa nalabasan ulit siya ahhhhhhhhhhhhhhhhhhhh.... at sa wakas hinugot na niya ang armas niya.. 
+I really love you so much Aleah at hinagkan niya ang noo ko ,. 
+
+I still love you to Henrey.. sagot ko nito.
+
+walang hiya ka kinuha mo ako sa saktongpaspasan ha ano to wala nang ligawan ??? sabi ko nito.  
+
+at natawa naman siya , alam ko naman mahal mo pa ako ehh tinanong ko si ma'am Michelle may number ako sa kanya bawat pag uusap niyo na rinig ko , hehehe ,,,,  sagot naman nito.
+
+anak nang kaya pala na shocked siya nong sinabi kong may training ako dito dahil alam niyang mabibisto ko na siya hmmmmmmm...
+
+huwag munang pagalitan mahal ako nag utos ehhh .... sadyang mahal lanh talaga kita kaya sorry naaaa... 
+
+hinihintay talaga kita , kaya sinigurado kong wala kanang kawala pa sa akin ... sorry noon kong naging duwag ako ha , tanggap ko naman lahat sayo ehhh ... nag react lang agad ako pero mahal talaga kita ehh...
+
+hmmmm sure ka ? wala kang hinanakit sa akin ???? tanong ko nito
+
+walaaa  nga kasiiiii, sagot nito.
+
+wala kang ibang ka sex na babae ? tanong ko nito
+
+"WALAAAAAAAA hinintay kita Aleah hindi ko kaya makipag talik sa ibang babae dahil ikaw lang sapat na Aleah ganun kita ka mahal kaya kung maghintay para sayo" promised pinag bubutihan ko ang future natin ,,, wala akong ibang babae sa katunayan updated ako sa ganap nang buhay mo may iba akong account para lang makita kita sa fb man lang... 
+
+oke na , naniniwala naman ako sayo eh ... pero ang ipinag tataka ko is bakit naging Regional Director ka , ? tanong ko nito.
+
+e surprised sana kita na pariha tayo nang work sa bank dati ngunit ako ang na surprise sa mga narinig ko ehh kaya hindi ko na nasabi sayo.. sabi nito
+
+ahhh ganun ba so napatawad mo na ako ? tanong ko nito
+
+matagal na kitang napatawad mahal ko , kaya nga hinihintay kita eh , ang saya ko nga nong sinabi ni Ma'am Mechelle na wala kapang boyfriend don. 
+
+nag focus lang ako don , mahal kita at sobrang nasaktan ako sa pag hiwalay natin kaya ginugol ko lahat nang oras ko sa pag aaral.
+
+Mahal rin kita Aleah hindi naman nag babago yon at tanggap ko ang lahat sayo "ikaw talaga ang pinili nang puso ko eh, ikaw lang ang gusto kong makasama habang buhay" 
+
+pag katapos non inaraw-araw ba naman sa kin nakikipag talik 1 week ako dito sa cebu 1 week rin akong nadiligan pambihirang lalaki ito, ganon niya ako na miss.
+
+
+					<center>
+				    <h1>CHAPTER 9</h1>	<h2> Maligayang Puso </h2> 
+					</center>
+		
+					
+					Bumalik na ako sa Manila at na iwan si Henrey sa Cebu sabi niya dadalawin niya ako kaya masaya lamang ako sa trabaho ko at nag hihintay sa kanya.
+
+
+makalipas ang ilang buwan 
+
+Aba ! Aba !  parang may naamoy akong bulak bulak ? biro ni Ma'am Michelle
+
+wala naman akong tinanim jan sagot ko nito 
+
+hmmm hindi na ako updated, iba talaga pag Inlove nakakalimutan na ako sabi pa nito
+
+ewan ko sayo may , kasalanan ka pa sa akin ha , kaya pala panay ang tanong mo about kay Henrey ikaw talaga ma'am.
+
+ sorry na ma'am si sir kasi ang kulit eh, team Henrey Aleah pa naman ako hehehe .. biro nito. 
+
+iwan ko sayooooo... 
+
+at biglang may lumabas na lalaki sa likod nito , flowers for you mahal at si Henrey nga ito.
+
+sabi ko sayo ma'am ehhh amoy bulak lak hahaha sege alis na ako naging third will na ako dito ehh. biro pa nito
+
+goshhh ikaw pala ! hindi kaman lang nag sabi nasundo sana kita mahal , pag lalambing ko nito . hindi ko inaasahan na pupunta siya rito kaya tumawag na ako para mag rent nang apartment. 
+
+sakto at Friday ngayon at 5:00 pm na kaya gumala na kami tapos na ang juty ko mag enjoy muna kami. pumunta kami sa tabing dagat may resto bar doon kaya doon na kami kakain at tatambay at nag inuman narin kaming dalawa pagkatapos ay umuwi sa apartment at may nangyari ulit sa aming dalawa hanggang sa inumagahan na.
+
+Hinding-hindi ko pinagsisihan na nagbalikan kami ni Henrey, dahil mahal ko siya at gaya nang dati hindi rin ako nag iisip nang masama sa kanya at sa relasyon namin kampante ang puso ko na hinding hindi ito mag loloko sa akin. 
+
+Sabado at Lingo gumala lamang kaming dalawa , kain dito kain doon , sumakay nang mga rides, naligo nang dagat sinulit namin ang araw na magkasama kaming dalawa.
+
+hanggang sa sinabi niya ito sa akin. 
+
+Mahal kong aleah , may plano akong papakasalan na kita kong oke lang sayo? hindi ba maaga ? sabi nito.
+
+bigla akong natahimik , mahal ko naman siya pero ayokong mag assume baka kasi mag hiwalay nanaman kami mas masakit kasi kasal na ehh .. yon lang ang nasa isip ko ngunit sinagot ko naman siya. 
+
+O. Oke lang mahal naman kita eh. sagot ko nito . 
+
+oke ! huwag kang mag aalala may ipon na ako sa future natin mahal matagal na at naka ngisi pa itong sabi sa akin. 
+
+ayy talaga naman handang handa na . yon nalang ang nasabi ko nito dahil parang nalilito pa ako kong papayag ba ako or hindi muna.  
+
+
+
+ kinaumagahan, umuwi na ito sa Cebu dahil doon siya na destino. hindi parin mawala sa isipan ko ang mga sinabi nito sa akin .. 
+
+dumaan ang ilang buwan 
+araw-araw kami mag ka chat and vedio call minsan narin ito maka bisita sa akin dahil sa kanyang trabaho rin , humingi naman ito nang pasensya at naiintindihan ko naman iyon. 
+
+					
+					
+					<center>
+				    <h1>CHAPTER 10</h1>	<h2> 3rd Sign </h2>
+					</center>
+		
+					
+					nang December umuwi kami nang Mindanao dahil same kami na taga Mindanao at iisang baryo lamang ang aming mga bahay sa Buenavista kaya may oras kaming gumala ni Henrey at magsaya at mag simba na magkasama ,at kasama ang mga pamilya namin 
+
+Masasabi kong masaya ang puso naming dalawa , wala na akong mga hiniling pa at sa pamilya ko naman natulungan ko na ito napag patayo na ako nang malaking bahay at sa ibaba ay may tindahan at sa kanila lamang ito kaya wala na akong mga iniisip pa na responsibilidad hanggang sa napag isipan kong humingi nang isa pang sign,  hindi ko alam kong tama ba ito or hindi ngunit may tiwala ako sa panginoon sa lahat nang mga nangyari sa buhay ko alam kong may rason . 
+
+"Lord last napo ito promised po , si Henrey po nag tanong na sa akin kung pwede na kami magpapakasal Lord hindi ko po alam kung gustuhin ko or hindi lord sana gabayan niyo po ang relasyon namin Lord , Last na po Lord kung siya ay para sa akin panginoon please keep him for me pero kung hindi man Lord please remove mo siya sa buhay ko kahit masakit panginoon tatanggapin ko Lord God maraming salamat po amen"
+
+at yon na lamang ang panghuli kong hiling , hanggang sa nag January na at nag New year , magkasama pa rin kami at ang mga pamilya namin na sinalubong ang bagong taon sobrang saya namin nitong araw nato.. 
+
+Nang biglang may tumawag sa kanya na kaibigan niya sa syudad dumating ito galing abroad at inimbita si Henrey dahil may kasiyahan daw , nagsabi naman siya sa akin na uuwi siya kaagad at hindi na mag inuman, bibisitahin lang daw niya ang matalik niyang kaibigan.
+
+Kinaumagahan pinuntahan na niya ito at ako ay nagpa iwan lamang sa bahay dahil gusto ko pa makasama ang pamilya ko . 
+
+wala pa rin itong text or tawag man lang , ngunit hindi ko na inabala dahil baka nag enjoy lamang ito at ibibigay ko yon sa kanya , hindi ako nag iisip nang masama kay Henrey dahil may tiwala naman ako sa kanya.
+
+Nang gumabi na 7:00 pm nag text ito sa akin na pauwi na siya at nereplayan ko "na mag ingat siya dahil gabi na"
+
+
+Ngunit nang mag alas 10: 00 pm na hindi parin ito naka uwi at ina antok na ako wala pa rin itong tawag na naka uwi na siya at biglang kinabahan na ang puso ko hindi ko alam kong bakit. . kahit anong tawag ko hindi ito sumagot.
+
+10:25 tumawag ang mama ni Henrey sa akin , 
+
+Anak ! si Henrey puntahan natin ospital humahagolhol ito sa pag iyak..
+
+po???! anong nangyari po ??? taranta kong tanong nito
+
+na accidente si Henrey anak bilisan mo.
+
+kaya dali dali akong nagpa hatid kay papa sa ospital ngunit nang dumating na kami.
+
+
+Dead on arival na ito. 
+
+hindi ko na napigilan ang mga luha ko na kanina ko pa pinipigilan, Hindi! hindi pwede ! doc ! buhay pa si Henrey doc! please gamutin niyo siya ! hindi ako iiwan niyan alam ko hindi niya ako iiwan doc ! PLEASEEEEEE 😭 
+
+I'm sorry ma'am talagang patay na po nang dumating si Henrey dito I'm sorry ma'am..
+
+Nooooooo... please doc. wala parin tigil ang pag iyak ko , hindi ko na alam ang gagawin ko , pinasok ko ito sa room , ngunit wala na itong buhay.
+
+Sabi mo hindi mo ako iiwan diba ????!!!! nag promise ka sa akin papakasalan mo pa ako !? bumangon ka jan may otang kapa sa akin !! Henrey naman ehhhh...
+
+Lord naman eh, hindi naman literal na kailangan mawala talaga ang hiniling ko sayo ehhhh, bakit naman ganito lord ehhhh ang sakit naman 😭
+
+Tahan na anak, pag tahan ni papa sa akin . 
+
+
+
+nakalipas ang buwan
+nag leave ako nang dalawang buwan dahil hindi ko pa kayang mag trabaho sa ganitong sitwasyon inilibing na si Henrey ngunit hindi ko pa rin tanggap ang nangyari , lagi nalang ako nag momokmok sa kwarto ni hindi na rin kumakain pakiramdam ko kasalanan ko ang lahat kung bakit nawala si Henrey hindi naman ako sinisi nang mama niya ngunit na walan na ako nang gana na ma buhay pa.
+
+kina usap ako ni papa, 
+
+Anak kumain ka naman kahit kunti man lang para may lakas ka, 
+
+Ayoko papa wala akong gana.
+
+Anak kung sinisisi mo ang sarili mo wala kang kasalanan anak , walang may kasalanan accidente lamang ang lahat hindi mo yon ginusto ,. kung buhay pa si Henrey , ayaw niya na magka ganito ka anak,,. 
+
+Anong alam mo papa ?? lahat naman walang kasalanan yan naman lagi iniisip mo ! sagot ko nito. 
+
+sa akin dati humihingi ako nang tawad sayo anak alam ko may kasalanan ako sayo alam ko iyon anak at hindi ko iyon nakakalimutan , sinabi lahat ni Henrey ang pinag dadaanan mo dati at sinisi ko ito sa sarili ko anak dahil wala akong kwentang ama kaya patawarin mo ang papa anak umiiyak nitong sabi nang papa . 
+
+Pinangako ko sa sarili ko na babawi ako sayo anak, kaya tahan na at kumain kana anak , mahal ka namin , marami ang nag mamahal sayo rito at palakas ka anak..
+										
+										
+					
+					
+					<center>
+				    <h1>CHAPTER 11</h1>	<h2> Blessed Ending </h2>
+					</center>
+					
+					Kinabukasan hindi ko alam parang masama ang pakiramdam ko pag gising ko nag susuka na ako , ayokong maka langhap nang mga pag kain at parang gusto ko kumain nang mangga yong hilaw na mangga , nag tataka naman ang mama ko dahil lagi lang akong nag susuka nag aalala na si mama nag hain ito nang pagkain para paka inin ako at pupunta kami nang ospital ngunit hindi ko nakain ang luto ni mama dahil isinuka ko lamang ito.
+
+at nang sa ospital na . 
+
+Congratulations Ma'am buntis ka po , ito po ang mga vitamins para pam pa kapit po sa bata at maging malusog po ma'am sabi nang doctor. 
+
+Naiyak na lamang ako sa narinig ko ,"buntis ako ?hinihimas ko ang tiyan ko " anak andito lang si mama hindi kita pababayaan anak" sabi ko sa tiyan ko. 
+
+Niyakap ako nang mama at papa ko , huwag kang mag aalala anak aalagaan natin ang anak mo oke ?  
+
+at nang sa bahay na bumisita ang mama ni Henrey dahil nabalitaan ito ang pag bubuntis ko. 
+
+Niyakap ako nang mama ni Henrey, anak kong nalaman ito Henrey sigurado akong masayang masaya ito , dahil may anak na siya , pinapangarap niya ito anak eh . sabi nang mama ni Henrey at may binigay nang mga passbook  
+
+Bago namayapa si Henrey anak binigay ito sa akin ako ang pinapatago nito ngunit ikaw lang naman ang makaka kuha nito anak , gamitin mo ito para sa apo ko , at sa kinabukasan nito anak. 
+
+tatlong passbook na ang pera ay tag million ang halaga , lumaki ang mga mata ko sa nakita ko , ganito ka laki ang savings niya ? 
+at may letter siya na naka sulat na ang lahat ay ako lamang ang makakakuha. 
+
+naiyak na lamang ako dahil ipinaghandaan niya talaga ang kinabukasan namin humahagolhol na lamang ako nang iyak,. pina inom ako nang tubig
+
+Huwag kana umiyak anak sabi ni papa makakasama iyan sa bata kaya tumigil na ako sa pag iyak. 
+
+Bago ito namayapa anak hiningi na ni Henrey ang kamay namin nang mama mo kaya sa malamang pinag hahandaan na niya ang kinabukasan niyo anak. sabi ni papa
+
+at isa pa anak, may binigay na susi ang mama ni Henrey , ito ay para sa inyo nang apo ko , pinapagawa niya ito para sa inyo malapit lang ito sa amin. 
+
+Hindi ko nanaman napigilan ang mga luha ko sa pag patak , hinanda niya lahat mama pero kulang parin eh "dahil wala na si Henrey" sabi ko sa mama ni Henrey
+
+anak ganyan talaga ang buhay hindi natin hawak ang kinabukasan huwag kang mag aalala tutulungan ka namin hindi ka nag iisa oke ? sabi nang mama ni Henrey, 
+
+Masakit man ang pagkawala nang anak ko ngunit kailangan natin tanggapin anak para maka usad tayo sa buhay lalo na ngayon na may dinadala ka sa sinapupunan.. dagdag pa nitong sabi. 
+
+Maraming salamat mama, maraming salamat din po sa inyo mama and papa" yon nalamang ang nasabi ko sakanila
+
+
+🥀NAKALIPAS ANG TAON🥀
+
+Nag resiqn na ako sa trabaho ko at nag nenegosyo na lamang ako , may apartment na akong pina rerentahan at my convenience store din , at may baboyan rin ako kaya, kayang kaya ko pa rin buhayin ang anak ko. 
+
+Nandito ako sa puntod ni Henrey kasama ang anak namin na maliit pa at lalaki ito pinangalan ko ito sa pangalan niya at apelido din , dahil anak niya ito. 
+
+Mahal ito nga pala ang anak natin si Baby Henrey , kamukhang kamukha mo mahal ang gwapo rin mahal , sana lumaki siya nakatulad mo kabait at mapang alaga at mapagmahal ,. hinding hindi kita ipagpapapalit mahal mananatili ka sa puso ko kailanman. ' sana bantayan mo kami nang anak mo mahal'.
+
+🥀 Ngayon na intindihan ko na kung bakit ito nangyari sa buhay ko lahat nang mga pinagdadaanan ko , lalo akong tumatag , lalo akong pinag tibay nang panginoon , nawala man sa akin si Henrey hindi ko malilimutan ang pagmamahal na ipinaramdam niya sa akin at nag bigay kulay sa mundo ko noong panahon na nasa malagim ito at may habilin pa itong magandang blessings sa akin na mamamahalin ko nang buong buo at nagpapasalamat din ako sa pamilya ko na hindi nila ako iniwan kahit may hindi maganda sa nakaraan atleast nakapag patawad na kami sa isat-isa.🥀 THE END. 
+
+
+
+		
+
+    </main>
+
+    <footer>
+        <p>
+            © <span id="year"></span> Stories & Beyond. All Rights Reserved.
+        </p>
+    </footer>
+
+
+    <script>
+
+        // AUTOMATIC COPYRIGHT YEAR
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        // CHAPTER NAVIGATION FUNCTION
+
+        function showChapter(chapterNumber) {
+
+            // Hide all chapters
+
+            const chapters = document.querySelectorAll(".chapter");
+
+            chapters.forEach(function(chapter) {
+                chapter.classList.remove("active");
+            });
+
+            // Show selected chapter
+
+            const selectedChapter =
+                document.getElementById("chapter" + chapterNumber);
+
+            if (selectedChapter) {
+
+                selectedChapter.classList.add("active");
+
+                // Return to the top of the page
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+            }
+        }
+
+    </script>
+
+</body>
+</html>
